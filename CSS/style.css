@@ -1,0 +1,244 @@
+/* ─── TOKENS ──────────────────────────────────────────── */
+:root {
+  --bg:        #0e0a06;
+  --surface:   #17110b;
+  --surface2:  #211810;
+  --gold:      #c9933a;
+  --gold-l:    #e8b96a;
+  --spice:     #b94e2c;
+  --cream:     #f5ead6;
+  --muted:     #7a6a55;
+  --border:    rgba(201,147,58,.18);
+  --radius:    14px;
+  --ff-display: 'Playfair Display', serif;
+  --ff-body:    'Poppins', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--ff-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Grain overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0;
+}
+
+/* ─── NAVBAR ──────────────────────────────────────────── */
+.navbar {
+  background: rgba(14,10,6,.92) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.navbar-brand { font-family: var(--ff-display); font-size: 1.6rem !important; color: var(--gold-l) !important; letter-spacing: .04em; }
+.nav-link { font-family: var(--ff-body); font-weight: 300; letter-spacing: .08em; font-size: .88rem; color: var(--cream) !important; opacity: .75; transition: opacity .2s; }
+.nav-link:hover, .nav-link.active { opacity: 1; }
+
+.btn-dynamic {
+  background: var(--gold);
+  color: var(--bg) !important;
+  padding: 0.5rem 1.2rem !important;
+  border-radius: 8px;
+  font-weight: 500 !important;
+  opacity: 1 !important;
+}
+.btn-dynamic:hover {
+  background: var(--gold-l);
+  transform: translateY(-2px);
+}
+.btn-admin {
+  background: #8b5a2b;
+  color: var(--cream) !important;
+}
+
+/* ─── BADGES Y DIVISORES ─────────────────────────────── */
+.badge-spice {
+  display: inline-block;
+  background: rgba(201,147,58,.12);
+  color: var(--gold);
+  padding: 0.3rem 1rem;
+  border-radius: 30px;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.divider-gold {
+  width: 80px;
+  height: 2px;
+  background: var(--gold);
+  margin: 1rem auto;
+}
+
+/* ─── NAV PILLS PERSONALIZADOS ───────────────────────── */
+.nav-link-custom {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 0.6rem 1.8rem;
+  border-radius: 40px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+.nav-link-custom:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.nav-link-custom.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--bg);
+}
+
+/* ─── TARJETAS DE MENÚ ───────────────────────────────── */
+.card-menu {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+.card-menu:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  border-color: var(--gold);
+}
+.card-img-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+.card-img-top {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.card-menu:hover .card-img-top {
+  transform: scale(1.05);
+}
+.card-category {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(14,10,6,.85);
+  backdrop-filter: blur(4px);
+  padding: 0.3rem 0.8rem;
+  border-radius: 30px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--gold);
+  border: 1px solid var(--border);
+}
+.card-body {
+  padding: 1.5rem;
+}
+.card-title {
+  font-family: var(--ff-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 0.75rem;
+}
+.card-text {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--muted) !important;
+  margin-bottom: 1rem;
+}
+.card-footer-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.precio {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--gold);
+  font-family: var(--ff-display);
+}
+.btn-order {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 0.4rem 1rem;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.btn-order:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+.spinner-border.text-gold {
+  color: var(--gold) !important;
+}
+
+/* ─── FOOTER ─────────────────────────────────────────── */
+.footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  .card-img-top {
+    height: 180px;
+  }
+  .nav-link-custom {
+    padding: 0.4rem 1.2rem;
+    font-size: 0.8rem;
+  }
+  .card-body {
+    padding: 1rem;
+  }
+}
+/* Estilos para botón de ordenar en menú */
+.btn-order {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 0.5rem 1.2rem;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.btn-order:hover {
+  background: var(--gold);
+  color: var(--bg);
+  transform: translateY(-2px);
+}
+
+/* Estilos para checkout */
+.btn-gold {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--bg);
+  padding: 0.75rem 2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+}
+.btn-gold:hover {
+  background: var(--gold-l);
+  transform: translateY(-2px);
+  color: var(--bg);
+}

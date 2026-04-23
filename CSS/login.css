@@ -1,0 +1,354 @@
+/* ─── TOKENS (same as reservaciones.css) ──────────────────────────────────────────── */
+:root {
+  --bg:        #0e0a06;
+  --surface:   #17110b;
+  --surface2:  #211810;
+  --gold:      #c9933a;
+  --gold-l:    #e8b96a;
+  --spice:     #b94e2c;
+  --cream:     #f5ead6;
+  --muted:     #7a6a55;
+  --border:    rgba(201,147,58,.18);
+  --radius:    14px;
+  --ff-display: 'Cormorant Garamond', serif;
+  --ff-body:    'Jost', sans-serif;
+}
+
+/* ─── RESET & BASE ───────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: var(--ff-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Grain overlay (same as reservation page) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── NAVBAR (matches reservation page) ──────────────────────────────────────────── */
+nav {
+  background: rgba(14, 10, 6, .92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav > div {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+nav a {
+  color: var(--cream);
+  text-decoration: none;
+  font-family: var(--ff-body);
+  font-weight: 300;
+  letter-spacing: .08em;
+  font-size: .88rem;
+  opacity: .75;
+  transition: opacity .2s;
+}
+
+nav a:first-child {
+  font-family: var(--ff-display);
+  font-size: 1.6rem;
+  color: var(--gold-l) !important;
+  letter-spacing: .04em;
+  opacity: 1;
+  margin-right: auto;
+}
+
+nav a:hover {
+  opacity: 1;
+}
+
+/* ─── HEADER ────────────────────────────────────────────────────────────────────── */
+header {
+  text-align: center;
+  padding: 60px 20px 30px;
+  position: relative;
+  z-index: 1;
+}
+
+header h1 {
+  font-family: var(--ff-display);
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 600;
+  color: var(--cream);
+  letter-spacing: .02em;
+}
+
+header h1::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+  margin: 1rem auto 0;
+}
+
+/* ─── AUTH CONTAINER ─────────────────────────────────────────────────────────────── */
+#auth-container {
+  max-width: 520px;
+  width: 90%;
+  margin: 2rem auto 4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 2rem 2.5rem;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.5s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── TABS ──────────────────────────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tabs button {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 0.9rem 1rem;
+  font-family: var(--ff-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.tabs button:hover {
+  color: var(--gold-l);
+}
+
+.tabs button.active {
+  color: var(--gold);
+}
+
+.tabs button.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gold);
+}
+
+/* ─── FORMS ─────────────────────────────────────────────────────────────────────── */
+form h2 {
+  font-family: var(--ff-display);
+  font-size: 1.5rem;
+  color: var(--gold-l);
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+form input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  color: var(--cream);
+  font-family: var(--ff-body);
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+  outline: none;
+  margin-bottom: 1.2rem;
+}
+
+form input:focus {
+  border-color: var(--gold);
+}
+
+form input::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+form button[type="submit"] {
+  width: 100%;
+  background: var(--gold);
+  color: var(--bg);
+  border: none;
+  padding: 0.9rem 1.5rem;
+  border-radius: 8px;
+  font-family: var(--ff-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  margin-top: 0.5rem;
+}
+
+form button[type="submit"]:hover {
+  background: var(--gold-l);
+  transform: translateY(-2px);
+}
+
+/* ─── ERROR MESSAGE ─────────────────────────────────────────────────────────────── */
+#auth-error {
+  margin-top: 1rem;
+  padding: 0.6rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  background: rgba(185, 78, 44, 0.15);
+  color: #e88a6a;
+  text-align: center;
+}
+
+/* ─── DIVIDER ───────────────────────────────────────────────────────────────────── */
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 1.8rem 0 1.5rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--border);
+}
+
+.divider span {
+  padding: 0 1rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* ─── SOCIAL BUTTONS ────────────────────────────────────────────────────────────── */
+.social-login {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: var(--ff-body);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--cream);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.social-btn:hover {
+  background: rgba(201, 147, 58, 0.08);
+  border-color: var(--gold);
+}
+
+.social-btn img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.social-btn.google:hover { border-color: #db4437; }
+.social-btn.github:hover { border-color: #fff; }
+.social-btn.twitter:hover { border-color: #1da1f2; }
+
+/* ─── STATUS / BADGE (optional, matches reservation page user-badge style) ─────── */
+#status,
+#user-badge {
+  display: none;
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────────────────────────────────── */
+@media (max-width: 576px) {
+  nav {
+    padding: 0.75rem 1rem;
+  }
+  
+  nav > div {
+    gap: 1rem;
+  }
+  
+  nav a:first-child {
+    font-size: 1.3rem;
+    margin-right: auto;
+  }
+  
+  nav a:not(:first-child) {
+    font-size: 0.75rem;
+  }
+  
+  #auth-container {
+    padding: 1.5rem;
+    width: 95%;
+    margin: 1rem auto 3rem;
+  }
+  
+  .tabs button {
+    font-size: 0.75rem;
+    padding: 0.7rem 0.5rem;
+  }
+  
+  form h2 {
+    font-size: 1.3rem;
+  }
+  
+  .social-btn {
+    font-size: 0.75rem;
+  }
+}
